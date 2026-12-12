@@ -15,10 +15,10 @@ class StaffSalaryDetailScreen extends StatelessWidget {
     record: record,
     isEditing: isEditing,
     fields: const [
-      FieldDefinition('Staff ID'),
-      FieldDefinition('Month'),
-      FieldDefinition('Amount', type: TextInputType.number),
-      FieldDefinition('Status', options: ['Paid', 'Pending']),
+      FieldDefinition('Staff ID', dbKey: 'staffId'),
+      FieldDefinition('Month', dbKey: 'month'),
+      FieldDefinition('Amount', dbKey: 'amount'),
+      FieldDefinition('Status', dbKey: 'status', options: ['paid', 'pending']),
     ],
   );
 }
