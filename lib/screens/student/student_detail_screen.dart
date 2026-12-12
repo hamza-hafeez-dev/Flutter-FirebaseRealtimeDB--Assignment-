@@ -15,10 +15,10 @@ class StudentDetailScreen extends StatelessWidget {
     record: record,
     isEditing: isEditing,
     fields: const [
-      FieldDefinition('Name'),
-      FieldDefinition('Email', type: TextInputType.emailAddress),
-      FieldDefinition('Class'),
-      FieldDefinition('Roll Number'),
+      FieldDefinition('Name', dbKey: 'name'),
+      FieldDefinition('Email', dbKey: 'email'),
+      FieldDefinition('RollNumber', dbKey: 'rollnumber'),
+      FieldDefinition('Class', dbKey: 'class'),
     ],
   );
 }
