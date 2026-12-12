@@ -15,10 +15,10 @@ class StudentFeeDetailScreen extends StatelessWidget {
     record: record,
     isEditing: isEditing,
     fields: const [
-      FieldDefinition('Student ID'),
-      FieldDefinition('Month'),
-      FieldDefinition('Amount', type: TextInputType.number),
-      FieldDefinition('Status', options: ['Paid', 'Pending']),
+      FieldDefinition('Student ID', dbKey: 'studentId'),
+      FieldDefinition('Amount', dbKey: 'amount'),
+      FieldDefinition('Month', dbKey: 'month'),
+      FieldDefinition('Status', dbKey: 'status', options: ['paid', 'pending']),
     ],
   );
 }
