@@ -14,11 +14,12 @@ class StaffDetailScreen extends StatelessWidget {
     module: 'Staff',
     record: record,
     isEditing: isEditing,
+    dbPath: 'staff',
     fields: const [
-      FieldDefinition('Name'),
-      FieldDefinition('Email', type: TextInputType.emailAddress),
-      FieldDefinition('Role'),
-      FieldDefinition('Department'),
+      FieldDefinition('Name', dbKey: 'name'),
+      FieldDefinition('Email', dbKey: 'email', type: TextInputType.number),
+      FieldDefinition('Role', dbKey: 'role'),
+      FieldDefinition('Department', dbKey: 'department'),
     ],
   );
 }
