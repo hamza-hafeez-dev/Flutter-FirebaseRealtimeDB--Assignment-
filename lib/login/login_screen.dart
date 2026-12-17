@@ -32,16 +32,35 @@ class _LoginPageState extends State<LoginPage> {
                   fontWeight: .bold,
                 ),
               ),
-              SizedBox(height: 10.h),
+              SizedBox(height: 20.h),
               SizedBox(
                 height: 45.h,
                 width: 120.w,
                 child: TextField(
+                  style: TextStyle(fontSize: 14, color: Colors.white),
                   decoration: InputDecoration(
+                    isDense: true,
+                    labelStyle: TextStyle(color: Colors.black54),
                     labelText: 'Enter Email',
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15.r),
-                      borderSide: BorderSide(color: Colors.white),
+                    ),
+                  ),
+                ),
+              ),
+
+              SizedBox(height: 20.h),
+              SizedBox(
+                height: 45.h,
+                width: 120.w,
+                child: TextField(
+                  style: TextStyle(fontSize: 14, color: Colors.white),
+                  decoration: InputDecoration(
+                    isDense: true,
+                    labelStyle: TextStyle(color: Colors.black54),
+                    labelText: 'Enter Password',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15.r),
                     ),
                   ),
                 ),
