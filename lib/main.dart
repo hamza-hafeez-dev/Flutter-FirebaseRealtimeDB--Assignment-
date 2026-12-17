@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
           title: 'F24 Flutter App',
           theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
           onGenerateRoute: onGenerateRoute,
-          initialRoute: AppRoutes.home,
+          initialRoute: AppRoutes.loginPage,
         );
       },
     );
