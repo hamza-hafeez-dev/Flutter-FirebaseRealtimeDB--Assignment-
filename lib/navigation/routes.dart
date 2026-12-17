@@ -13,4 +13,5 @@ class AppRoutes {
   static const String complaintDetails = '/complaints/details';
   static const String faqs = '/faqs';
   static const String faqDetails = '/faqs/details';
+  static const String loginPage = '/login-page';
 }
