@@ -21,8 +21,31 @@ class _LoginPageState extends State<LoginPage> {
             color: Colors.white60,
             borderRadius: BorderRadius.circular(20),
           ),
-          child: Column(children: [
-
+          child: Column(
+            mainAxisAlignment: .center,
+            children: [
+              Text(
+                'Welcome To ELMs',
+                style: TextStyle(
+                  fontSize: 28,
+                  color: Colors.white,
+                  fontWeight: .bold,
+                ),
+              ),
+              SizedBox(height: 10.h),
+              SizedBox(
+                height: 45.h,
+                width: 120.w,
+                child: TextField(
+                  decoration: InputDecoration(
+                    labelText: 'Enter Email',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15.r),
+                      borderSide: BorderSide(color: Colors.white),
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
