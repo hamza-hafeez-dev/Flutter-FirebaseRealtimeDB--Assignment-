@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_24/login/login_screen.dart';
+import 'package:flutter_24/auth/loginpage.dart';
+import 'package:flutter_24/auth/signup_page.dart';
 import 'package:flutter_24/navigation/route_arguments.dart';
 import 'package:flutter_24/navigation/routes.dart';
 import 'package:flutter_24/screens/complaint/complaint_detail_screen.dart';
@@ -40,7 +41,7 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     case AppRoutes.login:
       return _page(const LoginPage(), settings);
     case AppRoutes.signup:
-    // return _page(const SignupPage(), settings);
+    return _page(const SignUpPage(), settings);
     case AppRoutes.studentDetails:
       if (arguments is RecordRouteArguments) {
         return _page(
