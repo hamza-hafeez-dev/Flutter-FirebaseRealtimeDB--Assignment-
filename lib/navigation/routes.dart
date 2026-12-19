@@ -13,5 +13,8 @@ class AppRoutes {
   static const String complaintDetails = '/complaints/details';
   static const String faqs = '/faqs';
   static const String faqDetails = '/faqs/details';
-  static const String loginPage = '/login-page';
+  static const String login = '/login';
+  static const String signup = '/signup';
+  static const String phone = '/phone';
+  static const String otp = '/otp';
 }

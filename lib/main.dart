@@ -20,9 +20,11 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return MaterialApp(
           title: 'F24 Flutter App',
-          theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          ),
           onGenerateRoute: onGenerateRoute,
-          initialRoute: AppRoutes.loginPage,
+          initialRoute: AppRoutes.login,
         );
       },
     );

@@ -23,8 +23,6 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
   switch (settings.name) {
     case AppRoutes.home:
       return _page(const HomePage(), settings);
-    case AppRoutes.loginPage:
-      return _page(const LoginPage(), settings);
     case AppRoutes.notification:
       return _page(const NotificationPage(), settings);
     case AppRoutes.students:
@@ -39,6 +37,10 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
       return _page(const ComplaintsListScreen(), settings);
     case AppRoutes.faqs:
       return _page(const FaqsListScreen(), settings);
+    case AppRoutes.login:
+      return _page(const LoginPage(), settings);
+    case AppRoutes.signup:
+    // return _page(const SignupPage(), settings);
     case AppRoutes.studentDetails:
       if (arguments is RecordRouteArguments) {
         return _page(
