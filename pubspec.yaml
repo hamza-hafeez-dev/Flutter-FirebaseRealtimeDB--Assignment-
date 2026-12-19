@@ -40,6 +40,7 @@ dependencies:
   fvm: ^4.3.2
   firebase_core: ^5.2.0
   firebase_database: ^13.1.0
+  firebase_auth: ^7.2.0
 
 dev_dependencies:
   flutter_test:
