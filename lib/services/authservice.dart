@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 class AuthService {
   AuthService._();
@@ -26,6 +27,19 @@ class AuthService {
       email: email.trim(),
       password: password,
     );
+  }
+
+  // Function to Login With Google :
+  Future<void> signInWithGoogle() async {
+    final provider = GoogleAuthProvider();
+
+    if (kIsWeb) {
+      // Used For Chrome PopUp Window :
+      await auth.signInWithPopup(provider);
+    } else {
+      // used for Native Android & IOS :
+      await auth.signInWithProvider(provider);
+    }
   }
 
   // Function For SignOut :
