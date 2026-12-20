@@ -25,6 +25,7 @@ class _SignUpPageState extends State<SignUpPage> {
     super.dispose();
   }
 
+  // Function For Sign Up :
   Future<void> signUp() async {
     if (email.text.trim().isEmpty || password.text.isEmpty) {
       show('Enter Email & Password');

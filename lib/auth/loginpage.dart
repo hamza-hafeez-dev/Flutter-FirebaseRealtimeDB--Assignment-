@@ -22,6 +22,7 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
+  // Function For Login :
   Future<void> login() async {
     if (email.text.trim().isEmpty || password.text.isEmpty) {
       _show('Email aur password likho');
@@ -39,6 +40,8 @@ class _LoginPageState extends State<LoginPage> {
       if (mounted) setState(() => loading = false);
     }
   }
+
+  
 
   String _message(String code) {
     switch (code) {
