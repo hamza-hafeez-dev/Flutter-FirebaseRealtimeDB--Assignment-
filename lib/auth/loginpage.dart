@@ -135,6 +135,27 @@ class _LoginPageState extends State<LoginPage> {
                 onPressed: () => Navigator.pushNamed(context, AppRoutes.signup),
                 child: const Text("Don't have an account? Sign up"),
               ),
+
+              const SizedBox(height: 8),
+              const Row(
+                children: [
+                  Expanded(child: Divider()),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 12),
+                    child: Text('OR'),
+                  ),
+                  Expanded(child: Divider()),
+                ],
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                height: 50,
+                child: OutlinedButton.icon(
+                  onPressed: loading ? null : googleLogin,
+                  icon: const Icon(Icons.g_mobiledata, size: 32),
+                  label: const Text('Continue with Google'),
+                ),
+              ),
             ],
           ),
         ),
