@@ -41,7 +41,27 @@ class _LoginPageState extends State<LoginPage> {
     }
   }
 
-  
+  Future<void> googleLogin() async {
+    setState(() => loading = true);
+    try {
+      await AuthService.instance.signInWithGoogle();
+      if (!mounted) return;
+      Navigator.pushNamedAndRemoveUntil(context, AppRoutes.home, (r) => false);
+    } on FirebaseAuthException catch (e) {
+      const canceled = [
+        'popup-closed-by-user',
+        'cancelled-popup-request',
+        'canceled',
+        'web-context-canceled',
+      ];
+
+      if (!canceled.contains(e.code)) {
+        _show('Google Login Fail : ${e.code}');
+      }
+    } finally {
+      if (mounted) setState(() => loading = false);
+    }
+  }
 
   String _message(String code) {
     switch (code) {
