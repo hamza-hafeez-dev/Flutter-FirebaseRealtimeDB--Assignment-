@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_24/auth/loginpage.dart';
+import 'package:flutter_24/auth/otp_page.dart';
 import 'package:flutter_24/auth/phone_page.dart';
 import 'package:flutter_24/auth/signup_page.dart';
 import 'package:flutter_24/navigation/route_arguments.dart';
