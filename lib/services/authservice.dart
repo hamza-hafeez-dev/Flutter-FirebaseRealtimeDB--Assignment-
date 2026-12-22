@@ -59,7 +59,10 @@ class AuthService {
     required void Function() onAutoVerified,
     int? resendToken,
   }) async {
-    auth.verifyPhoneNumber(
+    await auth.verifyPhoneNumber(
+      phoneNumber: phoneNumber,
+      timeout: const Duration(seconds: 60),
+      forceResendingToken: resendToken,
       verificationCompleted: (PhoneAuthCredential credential) async {
         try {
           await auth.signInWithCredential(credential);
@@ -74,7 +77,7 @@ class AuthService {
       codeSent: (String verificationId, int? token) {
         onCodeSent(verificationId, token);
       },
-      codeAutoRetrievalTimeout: (verificationId) {},
+      codeAutoRetrievalTimeout: (String verificationId) {},
     );
   }
 
