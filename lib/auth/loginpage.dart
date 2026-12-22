@@ -156,6 +156,18 @@ class _LoginPageState extends State<LoginPage> {
                   label: const Text('Continue with Google'),
                 ),
               ),
+              const SizedBox(height: 12),
+              const SizedBox(height: 12),
+              SizedBox(
+                height: 50,
+                child: OutlinedButton.icon(
+                  onPressed: loading
+                      ? null
+                      : () => Navigator.pushNamed(context, AppRoutes.phone),
+                  icon: const Icon(Icons.phone_outlined),
+                  label: const Text('Continue with Phone'),
+                ),
+              ),
             ],
           ),
         ),
