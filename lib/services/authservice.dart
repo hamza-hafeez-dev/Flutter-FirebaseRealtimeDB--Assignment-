@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, required;
 import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthService {
@@ -38,7 +38,7 @@ class AuthService {
       return;
     }
 
-    // Native Android & IOS : phone ka apna account chunne wala sheet
+    // Native Android & IOS
     if (!googleReady) {
       await GoogleSignIn.instance.initialize();
       googleReady = true;
@@ -49,6 +49,62 @@ class AuthService {
       idToken: googleUser.authentication.idToken,
     );
     await auth.signInWithCredential(credential);
+  }
+
+  // Function For SignIn With Phone Number & OTP :
+  Future<void> sendOtp({
+    required String phoneNumber,
+    required void Function(String verificationId, int? resendToken) onCodeSent,
+    required void Function(String message) onError,
+    required void Function() onAutoVerified,
+    int? resendToken,
+  }) async {
+    auth.verifyPhoneNumber(
+      verificationCompleted: (PhoneAuthCredential credential) async {
+        try {
+          await auth.signInWithCredential(credential);
+          onAutoVerified();
+        } on FirebaseAuthException catch (e) {
+          onError(phoneErrorMessage(e.code));
+        }
+      },
+      verificationFailed: (FirebaseAuthException e) {
+        onError(phoneErrorMessage(e.code));
+      },
+      codeSent: (String verificationId, int? token) {
+        onCodeSent(verificationId, token);
+      },
+      codeAutoRetrievalTimeout: (verificationId) {},
+    );
+  }
+
+  Future<void> verifyOtp(String verificationId, String smsCode) async {
+    final credential = PhoneAuthProvider.credential(
+      verificationId: verificationId,
+      smsCode: smsCode.trim(),
+    );
+    await auth.signInWithCredential(credential);
+  }
+
+  String phoneErrorMessage(String code) {
+    switch (code) {
+      case 'invalid-phone-number':
+        return 'Phone number ka format galat hai';
+      case 'too-many-requests':
+        return 'Bohot koshishein hogayin, thori der baad try karo';
+      case 'quota-exceeded':
+        return 'SMS ki limit khatam ho gayi';
+      case 'operation-not-allowed':
+        return 'Console mein Phone sign-in enable nahi hai';
+      case 'invalid-verification-code':
+        return 'Code galat hai';
+      case 'session-expired':
+        return 'Code expire ho gaya, dobara bhejo';
+      case 'network-request-failed':
+        return 'Internet check karo';
+      default:
+        return 'Phone login fail: $code';
+    }
   }
 
   // Function For SignOut :
