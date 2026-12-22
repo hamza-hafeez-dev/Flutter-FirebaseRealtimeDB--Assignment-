@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_24/firebase_options.dart';
 import 'package:flutter_24/navigation/ongenerate_route.dart';
 import 'package:flutter_24/navigation/routes.dart';
+import 'package:flutter_24/services/authservice.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void main() async {
@@ -25,7 +26,9 @@ class MyApp extends StatelessWidget {
             colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           ),
           onGenerateRoute: onGenerateRoute,
-          initialRoute: AppRoutes.login,
+          initialRoute: AuthService.instance.currentUser == null
+              ? AppRoutes.login
+              : AppRoutes.home,
         );
       },
     );

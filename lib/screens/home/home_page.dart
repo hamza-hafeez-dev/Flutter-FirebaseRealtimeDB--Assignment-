@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_24/navigation/routes.dart';
+import 'package:flutter_24/services/authservice.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -52,7 +53,7 @@ class HomePage extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1100),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 22, 24, 24),
+              padding: const EdgeInsets.all(25),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -99,7 +100,16 @@ class HomePage extends StatelessWidget {
                         icon: const Icon(Icons.notifications_none_rounded),
                       ),
                       IconButton.filledTonal(
-                        onPressed: () {},
+                        tooltip: 'Sign out',
+                        onPressed: () async {
+                          await AuthService.instance.signOut();
+                          if (!context.mounted) return;
+                          Navigator.pushNamedAndRemoveUntil(
+                            context,
+                            AppRoutes.login,
+                            (r) => false,
+                          );
+                        },
                         icon: const Icon(Icons.exit_to_app),
                       ),
                     ],
