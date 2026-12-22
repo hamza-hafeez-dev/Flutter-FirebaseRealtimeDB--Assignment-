@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, debugPrint;
 import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthService {
@@ -72,8 +72,10 @@ class AuthService {
         }
       },
       verificationFailed: (FirebaseAuthException e) {
-        onError(phoneErrorMessage(e.code));
+        debugPrint('PHONE ERROR: ${e.code} | ${e.message}');
+        onError('${phoneErrorMessage(e.code)}\n(${e.message})');
       },
+
       codeSent: (String verificationId, int? token) {
         onCodeSent(verificationId, token);
       },
@@ -105,6 +107,8 @@ class AuthService {
         return 'Code expire ho gaya, dobara bhejo';
       case 'network-request-failed':
         return 'Internet check karo';
+      case 'operation-not-allowed':
+        return 'Phone login allowed nahi (provider/region check karo)';
       default:
         return 'Phone login fail: $code';
     }

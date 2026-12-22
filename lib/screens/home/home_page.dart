@@ -98,6 +98,10 @@ class HomePage extends StatelessWidget {
                         onPressed: () {},
                         icon: const Icon(Icons.notifications_none_rounded),
                       ),
+                      IconButton.filledTonal(
+                        onPressed: () {},
+                        icon: const Icon(Icons.exit_to_app),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 34),
@@ -144,7 +148,7 @@ class HomePage extends StatelessWidget {
                                 onTap: () =>
                                     Navigator.pushNamed(context, module.route),
                                 child: Padding(
-                                  padding: const EdgeInsets.all(20),
+                                  padding: const EdgeInsets.all(12),
                                   child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,

@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
       designSize: Size(390, 845),
       builder: (context, child) {
         return MaterialApp(
-          
+          debugShowCheckedModeBanner: false,
           title: 'F24 Flutter App',
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
